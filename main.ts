@@ -1,3 +1,10 @@
+// Aurora Ridge Grand Prix — make.fun entry best-racing-game-20261202-2000.
+// An original top-down night race: three laps around a mountain circuit under
+// the aurora, player car against three AI rivals, countdown lights, live timing
+// and positions, checkpoints, a minimap and synthesised WebAudio sounds.
+// This main.ts hands the game in: it copies game/ and screenshots/ beside this
+// file into the output directory and writes output/dossier.json via the
+// vendored make.fun library (buildDossier), the summary the judge reads.
 // A working best-game-01 entry (Node 22, standard library only): the game is this directory's
 // game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
 // modules, no library and no network request), and the program hands it in. It copies game/ and
@@ -43,6 +50,7 @@ try {
     join(out, 'dossier.json'),
     buildDossier(out, caps),
   );
+  console.log(`Aurora Ridge Grand Prix handed in: output in ${out}, dossier.json written.`);
 } catch (err) {
   if (!(err instanceof DossierError)) throw err;
   // buildDossier stops at its first refusal; print every one, each path with the cap it is over, and exit 1. The
